@@ -1,0 +1,72 @@
+# =====================================================================
+# skvkpandey.com
+# Purpose of this file: stop the server handing out anything that was
+# never meant to be a web page. Written 6 Aug 2026.
+# =====================================================================
+
+# --- Never print the contents of a folder that has no index file ------
+Options -Indexes
+
+# --- Source, config, archive and dump files are not web content -------
+# Note the two alternatives: the first catches a file named exactly
+# ".env", the second catches anything ending in these extensions.
+<FilesMatch "(^\.env$|\.(env|md|log|bak|old|save|swp|sql|zip|tar|gz|tgz|rar|7z|sh|py|ipynb|ini|yml|yaml|json|lock)$)">
+  Require all denied
+</FilesMatch>
+
+# --- Dotfiles and dot-directories -------------------------------------
+# IMPORTANT: /.well-known/ is deliberately excluded. ZeroSSL uses it for
+# HTTP file validation and cPanel AutoSSL uses it too, so blocking it
+# breaks certificate renewal. Your ZeroSSL cert renews around 31 Oct 2026.
+RedirectMatch 404 /\.(?!well-known)[^/]+
+
+# --- Version control metadata, blocked explicitly ---------------------
+# /.git/config exposes remote URLs and the whole repository history.
+RedirectMatch 404 /\.git(/|$)
+
+# --- Do not advertise the software stack ------------------------------
+ServerSignature Off
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header unset X-Powered-By
+</IfModule>
+
+# --- Compression -------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml \
+    application/javascript application/json image/svg+xml
+</IfModule>
+
+# --- Caching -----------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css                "access plus 1 year"
+  ExpiresByType application/javascript  "access plus 1 year"
+  ExpiresByType image/webp              "access plus 1 year"
+  ExpiresByType image/png               "access plus 1 year"
+  ExpiresByType image/jpeg              "access plus 1 year"
+  ExpiresByType image/x-icon            "access plus 1 year"
+  ExpiresByType font/woff2              "access plus 1 year"
+  ExpiresByType text/html               "access plus 0 seconds"
+</IfModule>
+
+# --- Extensionless URLs, so /work resolves to work.html ---------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Let certificate validation through untouched, before anything else.
+  RewriteRule ^\.well-known/ - [L]
+
+  # /work  ->  work.html
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}\.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+
+  # Drop a trailing .html from the address bar
+  RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+</IfModule>
+
