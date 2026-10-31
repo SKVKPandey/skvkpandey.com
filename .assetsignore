@@ -1,0 +1,13 @@
+# Never uploaded to Cloudflare (same job the old .htaccess did on cPanel).
+_not_for_upload
+*.zip
+.htaccess
+.assetsignore
+wrangler.jsonc
+wrangler.toml
+DEPLOY.md
+*.md
+.wrangler
+node_modules
+.git
+.env

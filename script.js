@@ -102,7 +102,7 @@
   /* ---------- Rotating "currently shipping" word ---------- */
   var rotator = document.getElementById("rotator");
   if (rotator && !reduceMotion) {
-    var words = ["websites that convert", "technical SEO fixes", "AI search visibility", "360° virtual tours"];
+    var words = ["websites that convert", "SaaS web apps", "building risk maps on Azure", "technical SEO fixes", "AI search visibility", "360° virtual tours"];
     var wEl = rotator.querySelector(".rotator__word");
     var idx = 0;
     setInterval(function () {
