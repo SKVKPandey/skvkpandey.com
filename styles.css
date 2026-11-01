@@ -390,6 +390,8 @@ html { scrollbar-color: var(--line-2) var(--bg); }
   padding: 0.28rem 0.75rem;
 }
 
+.contact__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
+
 /* ---------- Experience ---------- */
 .experience { background: var(--bg-2); border-block: 1px solid var(--line); }
 .xp { display: grid; gap: 0; }
@@ -481,15 +483,21 @@ html { scrollbar-color: var(--line-2) var(--bg); }
 .venture:hover .glow, .skillgroup:hover .glow, .edu__item:hover .glow { opacity: 1; }
 .venture > :not(.glow), .skillgroup > :not(.glow) { position: relative; z-index: 1; }
 
-/* ---------- Scroll reveal ---------- */
-.reveal {
+.section__lead { margin-top: 1rem; color: var(--muted); font-size: var(--fs-lg); max-width: 62ch; }
+.about__answer { color: var(--text); font-size: var(--fs-lg); }
+.about__answer strong { color: var(--accent); font-weight: 600; }
+
+/* ---------- Scroll reveal ----------
+   Only hidden when JavaScript is running (the inline script in <head> adds
+   .js to <html>), so crawlers and no-JS visitors always see the content. */
+.js .reveal {
   opacity: 0;
   transform: translateY(26px) scale(0.985);
   filter: blur(5px);
   transition: opacity 0.75s var(--ease), transform 0.75s var(--ease), filter 0.75s var(--ease);
   will-change: opacity, transform, filter;
 }
-.reveal.is-visible { opacity: 1; transform: none; filter: none; }
+.js .reveal.is-visible { opacity: 1; transform: none; filter: none; }
 .ventures .reveal.is-visible:nth-child(2),
 .skillgrid .reveal.is-visible:nth-child(2),
 .edu .reveal.is-visible:nth-child(2) { transition-delay: 0.08s; }
@@ -510,12 +518,12 @@ html { scrollbar-color: var(--line-2) var(--bg); }
   :root { --gutter: 2.2rem; }
   .ventures { grid-template-columns: repeat(2, 1fr); }
   .venture--feature { grid-column: 1 / -1; }
-  .skillgrid { grid-template-columns: repeat(4, 1fr); }
+  .skillgrid { grid-template-columns: repeat(3, 1fr); }
   .about__grid { grid-template-columns: 0.8fr 1.2fr; gap: 3.5rem; }
 }
 
 @media (min-width: 1024px) {
-  .ventures { grid-template-columns: 1.25fr 1fr 1fr; align-items: stretch; }
+  .ventures { grid-template-columns: repeat(2, 1fr); align-items: stretch; }
   .venture--feature { grid-column: auto; }
 }
 
@@ -542,7 +550,7 @@ html { scrollbar-color: var(--line-2) var(--bg); }
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  .js .reveal { opacity: 1; transform: none; filter: none; transition: none; }
   .hero-enter, .hero__title .w__inner { animation: none; opacity: 1; transform: none; filter: none; }
   .hero__title .accent-text::after { animation: none; transform: scaleX(1); }
   .btn:hover, .venture:hover, .skillgroup:hover, .edu__item:hover { transform: none; }

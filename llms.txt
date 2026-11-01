@@ -1,0 +1,46 @@
+# SKVK Pandey
+
+> SKVK Pandey (Shashank Pandey) is a founder and developer in Delhi, India. He founded AnsatzAlgo Technologies Pvt. Ltd. and its product Viewlo, a 360-degree virtual tour platform, and takes on client work through Anzato, the company's IT services studio. He is studying for a BS in Data Science and Applications at IIT Madras.
+
+Last updated: 2026-11-01
+
+## Pages
+
+- [Home](https://skvkpandey.com/): about, current ventures, experience, skills and education.
+- [Work with me](https://skvkpandey.com/work): engagement terms, client case studies with numbers, capabilities and FAQ.
+
+## Ventures
+
+- Viewlo (https://viewlo.in): flagship product. A VR/XR platform where creators build 360-degree virtual tours with an AI panorama studio, place them on an interactive map and embed them anywhere. Built for campuses, PGs, real estate, interior designers and hotels. Stack: Flask, SQLAlchemy, A-Frame / WebXR, Google Maps, Azure OpenAI.
+- Delhi Building Safety Map (https://viewlo-risk-i7wciw.azurewebsites.net/): an experimental part of Viewlo, live on Azure. Scores how likely 11,89,553 buildings in Delhi are to be damaged by heavy rain, flooding or an earthquake, with 3D fly-ins and area guides written by Azure OpenAI.
+- AnsatzAlgo Technologies Pvt. Ltd. (https://ansatzalgo.com/): the parent company behind Viewlo and Anzato.
+- Anzato (https://anzato.com/): the client studio for websites, Shopify stores, SaaS products and web apps, plus technical SEO and AI search (GEO). Starting prices and booking are on anzato.com.
+
+## Experience
+
+- Founder and developer, Viewlo (January 2024 to present).
+- Founder and lead developer, Anzato (2025 to present): a custom Shopify storefront for ESO, the Lovecrafted interactive card web app, a micro SaaS for an agency owner, and web and SEO work for T&A.
+- Web developer and SEO analyst, T&A Consulting (May 2025 to present): fixed homepage indexing; 99.9K search impressions in 16 months and 9,648 organic sessions since June 2025.
+- Technical Head, then Director of Operations, Finance and Investment Cell, ARSD College (2022 to 2024).
+
+## Skills
+
+- Engineering: Python, Flask, JavaScript, TypeScript, React, TanStack, PHP, SQLite, MySQL, Postgres, Jinja2.
+- Cloud: Microsoft Azure (App Service, Azure OpenAI, Azure Maps), Supabase, Cloudflare Workers.
+- Data and maps: geospatial data, satellite and open map data, risk scoring, Google Maps.
+- Immersive: A-Frame, WebXR, 360-degree panoramas, AI image generation.
+- Growth: technical SEO, AI search (GEO), content systems.
+- Platforms: WordPress, Shopify and Liquid, Wix, Git and GitHub.
+
+## Education
+
+- IIT Madras: BS, Data Science and Applications (2024 to 2028).
+- University of Delhi, ARSD College: B.Sc., Physical Science with Electronics (2021 to 2024).
+
+## Contact
+
+- Email: skvkpandey@gmail.com
+- Book a call: https://calendly.com/skvkpandey/30min
+- LinkedIn: https://www.linkedin.com/in/skvkpandey/
+- GitHub: https://github.com/SKVKPandey
+- X: https://twitter.com/SKVKPandey
